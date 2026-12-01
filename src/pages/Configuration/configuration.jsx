@@ -36,7 +36,7 @@ export default function Configuration() {
                 </button>
               </div>
             </div>
-            <div className="mt-8">
+            <div className="mt-10">
               <div>
                 <p>Precisa de ajuda? Entre em contato conosco!</p>
               </div>
