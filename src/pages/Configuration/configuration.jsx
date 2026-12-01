@@ -1,9 +1,12 @@
-import Input from "../../components/Input/input";
 import icon_instagram from "../../assets/icon_instagram.png";
 import icon_whatsapp from "../../assets/icon_whatsapp.png";
+import { AuthContext } from "../../context/AuthContext";
 import icon_email from "../../assets/icon_email.png";
+import Input from "../../components/Input/input";
+import { useContext } from "react";
 
 export default function Configuration() {
+  const { user } = useContext(AuthContext);
   return (
     <>
       <section className="w-399 h-screen p-10 bg-creme">
@@ -16,8 +19,10 @@ export default function Configuration() {
             <div className="flex gap-5 items-center mt-3">
               <div className="w-20 h-20 rounded-full bg-azul-marinho"></div>
               <div>
-                <p>Nome</p>
-                <p className="text-gray-400">Email</p>
+                <p>
+                  {user?.name} {user?.last_name}
+                </p>
+                <p className="text-gray-500">{user?.email}</p>
               </div>
             </div>
             <div className="flex flex-col gap-5 mt-5">
@@ -41,9 +46,21 @@ export default function Configuration() {
                 <p>Precisa de ajuda? Entre em contato conosco!</p>
               </div>
               <div className="flex gap-5">
-                <img className="cursor-pointer" src={icon_instagram} alt="Ícone do instagram" />
-                <img className="cursor-pointer" src={icon_whatsapp} alt="Ícone do whatsapp" />
-                <img className="cursor-pointer" src={icon_email} alt="Ícone do e-mail" />
+                <img
+                  className="cursor-pointer"
+                  src={icon_instagram}
+                  alt="Ícone do instagram"
+                />
+                <img
+                  className="cursor-pointer"
+                  src={icon_whatsapp}
+                  alt="Ícone do whatsapp"
+                />
+                <img
+                  className="cursor-pointer"
+                  src={icon_email}
+                  alt="Ícone do e-mail"
+                />
               </div>
             </div>
           </div>
