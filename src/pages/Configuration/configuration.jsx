@@ -7,12 +7,14 @@ import { api } from "../../services/api";
 import { useContext, useEffect, useState } from "react";
 
 export default function Configuration() {
+  const [newPassword, setNewPassword] = useState("");
   const { user, token } = useContext(AuthContext);
   const [newEmail, setNewEmail] = useState("");
-  const [newPassword, setNewPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleNewEmail = async () => {
     try {
+      setLoading(true);
       const response = await api.patch(
         `/editEmail?id=${user.id}`,
         {
@@ -25,7 +27,9 @@ export default function Configuration() {
         },
       );
       console.log(response.data.user);
+      setLoading(false);
     } catch (error) {
+      setLoading(false);
       const message =
         error.response?.data?.message || "Erro ao alterar o e-mail.";
       console.error(message);
@@ -34,6 +38,7 @@ export default function Configuration() {
 
   const handleNewPassword = async () => {
     try {
+      setLoading(true);
       const response = await api.patch(
         `/editPassword?id=${user.id}`,
         {
@@ -46,10 +51,13 @@ export default function Configuration() {
         },
       );
       console.log(response.data.user);
+      setLoading(false);
     } catch (error) {
+      setLoading(false);
       const message =
         error.response?.data?.message || "Erro ao alterar o e-mail.";
       console.error(message);
+      setLoading(false);
     }
   };
   return (
