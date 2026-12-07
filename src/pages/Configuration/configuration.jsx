@@ -7,6 +7,8 @@ import { useContext } from "react";
 
 export default function Configuration() {
   const { user } = useContext(AuthContext);
+  const [newEmail, setNewEmail] = useContext("");
+  const [newPassword, setNewPassword] = useContext("");
   return (
     <>
       <section className="w-399 h-screen p-10 bg-creme">
@@ -28,14 +30,23 @@ export default function Configuration() {
             <div className="flex flex-col gap-5 mt-5">
               <div>
                 <label>Novo e-mail</label> <br />
-                <Input placeholder="Insira o seu novo e-mail" />
+                <Input
+                  type="email"
+                  value={newEmail}
+                  onChange={(e) => setNewEmail(e.target.value)}
+                  placeholder="Insira o seu novo e-mail"
+                />
                 <button className="w-20 h-8 ml-2 rounded-lg text-creme bg-azul-marinho">
                   Alterar
                 </button>
               </div>
               <div>
                 <label>Nova senha</label> <br />
-                <Input placeholder="Insira sua nova senha" />
+                <Input
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder="Insira sua nova senha"
+                />
                 <button className="w-20 h-8 ml-2 rounded-lg text-creme bg-azul-marinho">
                   Alterar
                 </button>
