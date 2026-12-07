@@ -7,14 +7,15 @@ import { api } from "../../services/api";
 import { useContext, useEffect, useState } from "react";
 
 export default function Configuration() {
+  const [loadingPassword, setLoadingPassword] = useState(false);
+  const [loadingEmail, setLoadingEmail] = useState(false);
   const [newPassword, setNewPassword] = useState("");
   const { user, token } = useContext(AuthContext);
   const [newEmail, setNewEmail] = useState("");
-  const [loading, setLoading] = useState(false);
 
   const handleNewEmail = async () => {
     try {
-      setLoading(true);
+      setLoadingEmail(true);
       const response = await api.patch(
         `/editEmail?id=${user.id}`,
         {
@@ -27,9 +28,9 @@ export default function Configuration() {
         },
       );
       console.log(response.data.user);
-      setLoading(false);
+      setLoadingEmail(false);
     } catch (error) {
-      setLoading(false);
+      setLoadingEmail(false);
       const message =
         error.response?.data?.message || "Erro ao alterar o e-mail.";
       console.error(message);
@@ -38,7 +39,7 @@ export default function Configuration() {
 
   const handleNewPassword = async () => {
     try {
-      setLoading(true);
+      setLoadingPassword(true);
       const response = await api.patch(
         `/editPassword?id=${user.id}`,
         {
@@ -51,13 +52,13 @@ export default function Configuration() {
         },
       );
       console.log(response.data.user);
-      setLoading(false);
+      setLoadingPassword(false);
     } catch (error) {
       setLoading(false);
       const message =
         error.response?.data?.message || "Erro ao alterar o e-mail.";
       console.error(message);
-      setLoading(false);
+      setLoadingPassword(false);
     }
   };
   return (
@@ -87,7 +88,7 @@ export default function Configuration() {
                   onChange={(e) => setNewEmail(e.target.value)}
                   placeholder="Insira o seu novo e-mail"
                 />
-                {loading ? (
+                {loadingEmail ? (
                   <button
                     onClick={handleNewEmail}
                     className="w-20 h-8 ml-2 rounded-lg text-creme bg-azul-marinho"
@@ -110,7 +111,7 @@ export default function Configuration() {
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Insira sua nova senha"
                 />
-                {loading ? (
+                {loadingPassword ? (
                   <button
                     onClick={handleNewPassword}
                     className="w-20 h-8 ml-2 rounded-lg text-creme bg-azul-marinho"
