@@ -87,12 +87,21 @@ export default function Configuration() {
                   onChange={(e) => setNewEmail(e.target.value)}
                   placeholder="Insira o seu novo e-mail"
                 />
-                <button
-                  onClick={handleNewEmail}
-                  className="w-20 h-8 ml-2 rounded-lg text-creme bg-azul-marinho"
-                >
-                  Alterar
-                </button>
+                {loading ? (
+                  <button
+                    onClick={handleNewEmail}
+                    className="w-20 h-8 ml-2 rounded-lg text-creme bg-azul-marinho"
+                  >
+                    Alterando...
+                  </button>
+                ) : (
+                  <button
+                    onClick={handleNewEmail}
+                    className="w-20 h-8 ml-2 rounded-lg text-creme bg-azul-marinho"
+                  >
+                    Alterar
+                  </button>
+                )}
               </div>
               <div>
                 <label>Nova senha</label> <br />
@@ -101,12 +110,21 @@ export default function Configuration() {
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Insira sua nova senha"
                 />
-                <button
-                  onClick={handleNewPassword}
-                  className="w-20 h-8 ml-2 rounded-lg text-creme bg-azul-marinho"
-                >
-                  Alterar
-                </button>
+                {loading ? (
+                  <button
+                    onClick={handleNewPassword}
+                    className="w-20 h-8 ml-2 rounded-lg text-creme bg-azul-marinho"
+                  >
+                    Alterando...
+                  </button>
+                ) : (
+                  <button
+                    onClick={handleNewPassword}
+                    className="w-20 h-8 ml-2 rounded-lg text-creme bg-azul-marinho"
+                  >
+                    Alterar
+                  </button>
+                )}
               </div>
             </div>
             <div className="mt-10">
