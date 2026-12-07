@@ -4,7 +4,7 @@ import { AuthContext } from "../../context/AuthContext";
 import icon_email from "../../assets/icon_email.png";
 import Input from "../../components/Input/input";
 import { api } from "../../services/api";
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 
 export default function Configuration() {
   const { user, token } = useContext(AuthContext);
@@ -17,6 +17,27 @@ export default function Configuration() {
         `/editEmail?id=${user.id}`,
         {
           newEmail,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        },
+      );
+      console.log(response.data.user);
+    } catch (error) {
+      const message =
+        error.response?.data?.message || "Erro ao alterar o e-mail.";
+      console.error(message);
+    }
+  };
+
+  const handleNewPassword = async () => {
+    try {
+      const response = await api.patch(
+        `/editPassword?id=${user.id}`,
+        {
+          newPassword,
         },
         {
           headers: {
@@ -72,7 +93,10 @@ export default function Configuration() {
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Insira sua nova senha"
                 />
-                <button className="w-20 h-8 ml-2 rounded-lg text-creme bg-azul-marinho">
+                <button
+                  onClick={handleNewPassword}
+                  className="w-20 h-8 ml-2 rounded-lg text-creme bg-azul-marinho"
+                >
                   Alterar
                 </button>
               </div>
