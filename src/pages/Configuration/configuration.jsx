@@ -3,12 +3,34 @@ import icon_whatsapp from "../../assets/icon_whatsapp.png";
 import { AuthContext } from "../../context/AuthContext";
 import icon_email from "../../assets/icon_email.png";
 import Input from "../../components/Input/input";
-import { useContext } from "react";
+import { api } from "../../services/api";
+import { useContext, useState } from "react";
 
 export default function Configuration() {
-  const { user } = useContext(AuthContext);
-  const [newEmail, setNewEmail] = useContext("");
-  const [newPassword, setNewPassword] = useContext("");
+  const { user, token } = useContext(AuthContext);
+  const [newEmail, setNewEmail] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+
+  const handleNewEmail = async () => {
+    try {
+      const response = await api.patch(
+        `/editEmail?id=${user.id}`,
+        {
+          newEmail,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        },
+      );
+      console.log(response.data.user);
+    } catch (error) {
+      const message =
+        error.response?.data?.message || "Erro ao alterar o e-mail.";
+      console.error(message);
+    }
+  };
   return (
     <>
       <section className="w-399 h-screen p-10 bg-creme">
@@ -36,7 +58,10 @@ export default function Configuration() {
                   onChange={(e) => setNewEmail(e.target.value)}
                   placeholder="Insira o seu novo e-mail"
                 />
-                <button className="w-20 h-8 ml-2 rounded-lg text-creme bg-azul-marinho">
+                <button
+                  onClick={handleNewEmail}
+                  className="w-20 h-8 ml-2 rounded-lg text-creme bg-azul-marinho"
+                >
                   Alterar
                 </button>
               </div>
