@@ -104,6 +104,9 @@ export default function Configuration() {
                     Alterar
                   </button>
                 )}
+                <p className="w-60 mt-1 p-1 rounded-md underline text-sm text-azul-marinho">
+                  <strong>{messageEmail}</strong>
+                </p>
               </div>
               <div>
                 <label>Nova senha</label> <br />
@@ -127,6 +130,9 @@ export default function Configuration() {
                     Alterar
                   </button>
                 )}
+                <p className="w-60 mt-1 p-1 rounded-md underline text-sm text-azul-marinho">
+                  <strong>{messagePassword}</strong>
+                </p>
               </div>
             </div>
             <div className="mt-10">
