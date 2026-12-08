@@ -9,6 +9,8 @@ import { useContext, useEffect, useState } from "react";
 export default function Configuration() {
   const [loadingPassword, setLoadingPassword] = useState(false);
   const [loadingEmail, setLoadingEmail] = useState(false);
+  const [messageEmail, setMessageEmail] = useState("");
+  const [messagePassword, setMessagePassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const { user, token } = useContext(AuthContext);
   const [newEmail, setNewEmail] = useState("");
@@ -27,13 +29,13 @@ export default function Configuration() {
           },
         },
       );
-      console.log(response.data.user);
+      setMessageEmail(response.data.user);
       setLoadingEmail(false);
     } catch (error) {
       setLoadingEmail(false);
       const message =
         error.response?.data?.message || "Erro ao alterar o e-mail.";
-      console.error(message);
+      return setMessageEmail(message);
     }
   };
 
@@ -51,14 +53,13 @@ export default function Configuration() {
           },
         },
       );
-      console.log(response.data.user);
+      setMessagePassword(response.data.user);
       setLoadingPassword(false);
     } catch (error) {
-      setLoading(false);
+      setLoadingPassword(false);
       const message =
         error.response?.data?.message || "Erro ao alterar o e-mail.";
-      console.error(message);
-      setLoadingPassword(false);
+      setMessagePassword(message);
     }
   };
   return (
