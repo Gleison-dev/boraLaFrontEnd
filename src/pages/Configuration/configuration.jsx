@@ -36,6 +36,11 @@ export default function Configuration() {
       const message =
         error.response?.data?.message || "Erro ao alterar o e-mail.";
       return setMessageEmail(message);
+    } finally {
+      setTimeout(() => {
+        setNewEmail("");
+        setMessageEmail("");
+      }, 3000);
     }
   };
 
@@ -60,6 +65,11 @@ export default function Configuration() {
       const message =
         error.response?.data?.message || "Erro ao alterar o e-mail.";
       setMessagePassword(message);
+    } finally {
+      setTimeout(() => {
+        setNewPassword("");
+        setMessagePassword("");
+      }, 3000);
     }
   };
   return (
