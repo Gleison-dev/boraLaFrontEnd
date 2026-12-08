@@ -91,14 +91,14 @@ export default function Configuration() {
                 {loadingEmail ? (
                   <button
                     onClick={handleNewEmail}
-                    className="w-20 h-8 ml-2 rounded-lg text-creme bg-azul-marinho"
+                    className="w-22 h-8 ml-2 rounded-lg text-creme bg-azul-marinho"
                   >
                     Alterando...
                   </button>
                 ) : (
                   <button
                     onClick={handleNewEmail}
-                    className="w-20 h-8 ml-2 rounded-lg text-creme bg-azul-marinho"
+                    className="w-22 h-8 ml-2 rounded-lg text-creme bg-azul-marinho"
                   >
                     Alterar
                   </button>
@@ -114,14 +114,14 @@ export default function Configuration() {
                 {loadingPassword ? (
                   <button
                     onClick={handleNewPassword}
-                    className="w-20 h-8 ml-2 rounded-lg text-creme bg-azul-marinho"
+                    className="w-22 h-8 ml-2 rounded-lg text-creme bg-azul-marinho"
                   >
                     Alterando...
                   </button>
                 ) : (
                   <button
                     onClick={handleNewPassword}
-                    className="w-20 h-8 ml-2 rounded-lg text-creme bg-azul-marinho"
+                    className="w-22 h-8 ml-2 rounded-lg text-creme bg-azul-marinho"
                   >
                     Alterar
                   </button>
