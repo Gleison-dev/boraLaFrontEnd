@@ -145,7 +145,7 @@ export default function Configuration() {
                 </p>
               </div>
             </div>
-            <div className="mt-10">
+            <div className="mt-6">
               <div>
                 <p>Precisa de ajuda? Entre em contato conosco!</p>
               </div>
